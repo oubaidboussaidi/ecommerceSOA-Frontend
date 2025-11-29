@@ -239,7 +239,7 @@ const Cart = ({ cartArr, total, handleIncrease, handleDecrease, handleRemove, ha
 
                         <div className={classes.summaryRow}>
                             <span>Subtotal</span>
-                            <span>${total.toFixed(2)}</span>
+                            <span>{total.toFixed(2)} TND</span>
                         </div>
                         <div className={classes.summaryRow}>
                             <span>Shipping</span>
@@ -252,7 +252,7 @@ const Cart = ({ cartArr, total, handleIncrease, handleDecrease, handleRemove, ha
 
                         <div className={classes.totalRow}>
                             <span>Total</span>
-                            <span>${total.toFixed(2)}</span>
+                            <span>{total.toFixed(2)} TND</span>
                         </div>
 
                         <Button

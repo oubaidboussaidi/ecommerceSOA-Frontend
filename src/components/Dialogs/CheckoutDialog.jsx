@@ -13,6 +13,7 @@ import {
 import { CheckCircle } from '@material-ui/icons';
 import axios from 'axios';
 import { useSelector } from 'react-redux';
+import { createCheckoutSession } from '../../services/paymentService';
 
 const useStyles = makeStyles((theme) => ({
     dialog: {
@@ -91,26 +92,15 @@ const CheckoutDialog = ({ open, onClose, cartItems, total, onOrderSuccess }) => 
                 }))
             };
 
-            await axios.post(
-                `${process.env.REACT_APP_API_URL}/api/orders`,
-                orderData,
-                {
-                    headers: { Authorization: `Bearer ${auth.token}` }
-                }
-            );
+            // Call the payment service to get the Stripe Checkout URL
+            const checkoutUrl = await createCheckoutSession(orderData);
 
-            setSuccess(true);
-            setTimeout(() => {
-                onOrderSuccess();
-                onClose();
-                setSuccess(false);
-                setFormData({ street: '', city: '', zipCode: '', country: '' });
-            }, 2000);
+            // Redirect to Stripe Checkout
+            window.location.href = checkoutUrl;
 
         } catch (error) {
             console.error("Order failed:", error);
             // Handle error (show toast, etc.)
-        } finally {
             setLoading(false);
         }
     };
@@ -140,7 +130,7 @@ const CheckoutDialog = ({ open, onClose, cartItems, total, onOrderSuccess }) => 
             </DialogTitle>
             <DialogContent>
                 <Typography variant="body1" align="center" gutterBottom>
-                    Total Amount: <strong>${total.toFixed(2)}</strong>
+                    Total Amount: <strong>{total.toFixed(2)} TND</strong>
                 </Typography>
 
                 <form className={classes.form} onSubmit={handleSubmit}>
