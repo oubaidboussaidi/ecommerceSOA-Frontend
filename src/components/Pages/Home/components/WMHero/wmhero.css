@@ -1,0 +1,79 @@
+.WMHero-Container {
+    overflow-x: hidden;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    overflow: hidden;
+}
+
+.hero-img-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.hero-img-wrapper:hover::before {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.home-header-pic {
+    width: 100%;
+    transition: transform 0.6s ease;
+}
+
+.hero-img-wrapper:hover .home-header-pic {
+    transform: scale(1.05);
+}
+
+.home-header-pic img {
+    width: 100%;
+    display: block;
+}
+
+.WHHero-label-man,
+.WHHero-label-woman {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: black;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    font-size: 7em;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    z-index: 2;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.WHHero-label-man:hover,
+.WHHero-label-woman:hover {
+    color: #1a1a1a;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: white;
+    transform: translateY(-50%) scale(1.1);
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.1em;
+}
+
+@media(max-width:510px) {
+
+    .WHHero-label-man,
+    .WHHero-label-woman {
+        font-size: 4em;
+        -webkit-text-stroke-width: 1px;
+    }
+}

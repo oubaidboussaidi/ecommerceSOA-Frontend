@@ -1,0 +1,62 @@
+.nav-links {
+    display: flex;
+    list-style: none;
+    flex: 1 1 auto;
+}
+
+.nav-links li {
+    height: 100%;
+    padding: 0 1.25rem;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1.3em;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.nav-links li a:hover {
+    opacity: 0.8;
+}
+
+/* Dashboard Links Styling */
+.nav-links .dashboard-link {
+    margin-left: 0.5rem;
+}
+
+.nav-links .dashboard-link a {
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Admin Dashboard - Gold/Amber */
+.nav-links .admin-link a {
+    color: #ffc107;
+    background: rgba(255, 193, 7, 0.1);
+}
+
+.nav-links .admin-link a:hover {
+    background: rgba(255, 193, 7, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Seller Dashboard - Cyan/Blue */
+.nav-links .seller-link a {
+    color: #00bcd4;
+    background: rgba(0, 188, 212, 0.1);
+}
+
+.nav-links .seller-link a:hover {
+    background: rgba(0, 188, 212, 0.2);
+    transform: translateY(-2px);
+}
+
+.logo {
+    width: 3.438rem;
+    padding: 0.313rem 0;
+}
